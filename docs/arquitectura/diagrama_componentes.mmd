@@ -1,0 +1,16 @@
+flowchart TD
+    U[Usuario] --> M[Main.java: menú de consola]
+    M --> C[Calculadora.java]
+    C --> O[Operacion: interfaz]
+    O --> B[Operaciones básicas Java]
+    O --> T[Operaciones trigonométricas Java]
+    T --> P[python/trig.py]
+    C --> R[ResultadoCalculo]
+    C --> DAO[CalculoDAO]
+    DAO --> JDBC[SQLite JDBC]
+    JDBC --> DB[(bd/calculadora.db)]
+
+    P -. modo serie pendiente de integrar .-> S[Generación de puntos]
+    S -. inserción pendiente .-> DB
+    DB --> G[python/graficar.py]
+    G --> IMG[Gráfica PNG]

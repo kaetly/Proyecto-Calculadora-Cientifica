@@ -1,0 +1,40 @@
+erDiagram
+    OPERACION ||--o{ CALCULO : registra
+    OPERACION ||--o{ SERIE : define
+    SERIE ||--o{ PUNTO : contiene
+
+    OPERACION {
+        INTEGER id PK
+        TEXT simbolo UK
+        TEXT nombre
+        TEXT tipo
+        TEXT lenguaje
+        INTEGER aridad
+    }
+    CALCULO {
+        INTEGER id PK
+        INTEGER operacion_id FK
+        REAL operando_a
+        REAL operando_b
+        TEXT modo_angulo
+        REAL resultado
+        INTEGER exito
+        TEXT mensaje_error
+        TEXT creado_en
+    }
+    SERIE {
+        INTEGER id PK
+        TEXT nombre
+        INTEGER operacion_id FK
+        REAL x_min
+        REAL x_max
+        REAL paso
+        TEXT modo_angulo
+        TEXT creado_en
+    }
+    PUNTO {
+        INTEGER id PK
+        INTEGER serie_id FK
+        REAL x
+        REAL y "nullable"
+    }
